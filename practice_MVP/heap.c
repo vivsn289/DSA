@@ -63,19 +63,34 @@ int returnMax(struct heap* h){
     h->A[1]=h->A[h->size];
     h->size--;
     int index=1;
-    while(left(index)<h->size){
+    while(left(index)<=h->size){
         int largest;
         if(right(index)<=h->size){
             if(h->A[left(index)<h->A[right(index)]]){
-                largest=h->A[right(index)];
+                largest=right(index);
             }
             else{
-                largest=h->A[left(index)];
+                largest=left(index);
             }
-            if(largest>h->A[index]){
+            if(h->A[largest]>h->A[index]){
                 int temp=h->A[index];
-                h->A[index=]
+                h->A[index]=h->A[largest];
+                h->A[largest]=temp;
+                index=largest;
             }
+            else{
+                break;
+            }
+        }
+        else{
+            if(h->A[index]<h->A[left(index)]){
+                int temp=h->A[index];
+                h->A[index]=h->A[left(index)];
+                h->A[left(index)]=temp;
+                index=left(index);
+    
+            }
+            else break;
         }
 
     }
